@@ -11,8 +11,8 @@
 ```shell
 helm repo add grafana https://grafana.github.io/helm-charts
 helm repo update
-helm upgrade --install loki grafana/loki --namespace monitoring -f values-loki.yaml --version 4.10.0
-helm upgrade --install promtail grafana/promtail --namespace monitoring -f values-promtail.yaml --version 6.15.5
+helm upgrade --install loki grafana/loki --namespace monitoring --values=values-loki.yaml --version 6.40.0
+helm upgrade --install promtail grafana/promtail --namespace monitoring --values=values-promtail.yaml --version 6.17.0
 kubectl apply -f datasource.yaml
 ```
 
@@ -26,6 +26,8 @@ kubectl rollout restart deployment -n monitoring prom-grafana
 
 ### Explore Loki in Grafana
 
+#### Example 1
+
 * In Grafana create an alerting rule from one of Loki's logs. For example use this query:
 
   ```sql
@@ -35,3 +37,9 @@ kubectl rollout restart deployment -n monitoring prom-grafana
 * Example
 
 ![Loki Alerting Rule](img/loki-grafana-alert-rule.png)
+
+#### Example 2
+
+* Query with PromQL:
+
+`{job="systemd-journal"}`

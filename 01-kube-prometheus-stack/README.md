@@ -34,7 +34,7 @@ kubectl apply -f basic-auth.yaml
 * Install
 
   ```shell
-  helm upgrade --install --namespace monitoring -f values.yaml --version 57.1.0 prom prometheus-community/kube-prometheus-stack
+  helm upgrade --install --namespace monitoring -f values.yaml --version 77.6.2 prom prometheus-community/kube-prometheus-stack
   
   kubectl apply -f dashboards/
   kubectl apply -f service-monitors/

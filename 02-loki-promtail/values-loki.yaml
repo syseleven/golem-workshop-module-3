@@ -1,23 +1,63 @@
+deploymentMode: SingleBinary
 singleBinary:
   replicas: 1
-  persistence:
-    size: 2Gi
-  resources:
-    requests:
-      memory: 512Mi
-    limits:
-      memory: 512Mi
+#  persistence:
+#    size: 2Gi
+#  resources:
+#    requests:
+#      memory: 512Mi
+#    limits:
+#      memory: 512Mi
+
+write:
+  replicas: 0
+read:
+  replicas: 0
+backend:
+  replicas: 0
+
 loki:
   auth_enabled: false
   commonConfig:
     replication_factor: 1
+  persistence:
+    # -- Enable StatefulSetAutoDeletePVC feature
+    enableStatefulSetAutoDeletePVC: true
+    # -- Enable persistent disk
+    enabled: true
+    # -- Set access modes on the PersistentVolumeClaim
+    accessModes:
+      - ReadWriteOnce
+    # -- Size of persistent disk
+    size: 10Gi
   storage:
     type: "filesystem"
   compactor:
-    retention_enabled: true
-    shared_store: filesystem
+    retention_enabled: false
+    #shared_store: filesystem
   limits_config:
-    retention_period: 168h
+    reject_old_samples: true
+    reject_old_samples_max_age: 168h
+    max_cache_freshness_per_query: 10m
+    split_queries_by_interval: 15m
+    query_timeout: 300s
+    volume_enabled: true
+  useTestSchema: "true"
+  chunksCache:
+    enabled: false
+
+chunksCache:
+  enabled: false
+
+resultsCache:
+  # -- Specifies whether memcached based results-cache should be enabled
+  enabled: false
+
+gateway:
+  enabled: false
+
+lokiCanary:
+  enabled: false
 
 test:
   enabled: false
